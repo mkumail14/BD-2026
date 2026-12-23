@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 20th Birthday, Hibah Zehra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bg-collage" class="bg-collage" aria-hidden="true"></div>
+  <div class="bg-wash" aria-hidden="true"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <nav class="step-dots" aria-label="Page progress">
+      <button type="button" class="step-dot active" data-step="welcome" aria-label="Welcome">🐾</button>
+      <button type="button" class="step-dot" data-step="solo" aria-label="Her Solo Gallery">🐾</button>
+      <button type="button" class="step-dot" data-step="memories" aria-label="Our Memories">🐾</button>
+      <button type="button" class="step-dot" data-step="wish" aria-label="Birthday Wish">🐾</button>
+    </nav>
+
+    <section id="welcome" class="page active" data-section="welcome">
+      <div class="card cat-card welcome-card">
+        <div class="cat-ears" aria-hidden="true">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+        </div>
+
+        <button type="button" class="kitty-hero" id="kitty-tap" aria-label="Tap kitty">
+          <svg viewBox="0 0 140 130" class="kitty-svg" aria-hidden="true">
+            <polygon points="70,6 54,34 86,34" fill="#f7b2c4" stroke="#e47a98" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="70" cy="6" r="5" fill="#ffd97d" />
+            <polygon points="34,42 26,14 54,30" fill="#fff7f9" stroke="#e47a98" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="106,42 114,14 86,30" fill="#fff7f9" stroke="#e47a98" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="36,38 31,21 48,31" fill="#ffc8d8" />
+            <polygon points="104,38 109,21 92,31" fill="#ffc8d8" />
+            <ellipse cx="70" cy="72" rx="46" ry="38" fill="#fff7f9" stroke="#e47a98" stroke-width="2.5" />
+            <ellipse cx="44" cy="78" rx="7" ry="4.5" fill="#ffb8cc" opacity="0.7" />
+            <ellipse cx="96" cy="78" rx="7" ry="4.5" fill="#ffb8cc" opacity="0.7" />
+            <circle cx="52" cy="66" r="4.8" fill="#4a353b" class="kitty-eye" />
+            <circle cx="88" cy="66" r="4.8" fill="#4a353b" class="kitty-eye" />
+            <circle cx="53.5" cy="64.5" r="1.6" fill="#ffffff" />
+            <circle cx="89.5" cy="64.5" r="1.6" fill="#ffffff" />
+            <polygon points="67,74 73,74 70,78" fill="#f28ca6" />
+            <path d="M62 81 Q66 86 70 81 Q74 86 78 81" fill="none" stroke="#4a353b" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="20" y1="70" x2="36" y2="72" stroke="#d99aaa" stroke-width="2" stroke-linecap="round" />
+            <line x1="18" y1="78" x2="35" y2="78" stroke="#d99aaa" stroke-width="2" stroke-linecap="round" />
+            <line x1="104" y1="72" x2="120" y2="70" stroke="#d99aaa" stroke-width="2" stroke-linecap="round" />
+            <line x1="105" y1="78" x2="122" y2="78" stroke="#d99aaa" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="spotlight-avatar">
+          <img src="Solo/7.jpg" alt="Hibah Zehra" class="zoomable" data-track-img="Solo/7.jpg" />
+        </div>
+
+        <div class="date-pill">24 Dec 2026 · Turning 20</div>
+        <h1 class="script-title">Happy Birthday,<br />Hibah Zehra!</h1>
+        <p class="lead">Purr-fectly sweet 20th chapter ahead.</p>
+
+        <button type="button" class="btn btn-primary btn-pulse" data-next="solo">
+          Start 🐾
+        </button>
+      </div>
+    </section>
+
+    <section id="solo" class="page" data-section="solo">
+      <div class="card cat-card">
+        <div class="cat-ears" aria-hidden="true">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+        </div>
+        <p class="eyebrow">Hibah Zehra · 20</p>
+        <h2 class="script-title section-title">Sweetest Moments</h2>
+        <p class="tap-hint">Tap any photo to view</p>
+        <div id="solo-grid" class="solo-grid"></div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" data-prev="welcome">Prev</button>
+          <button type="button" class="btn btn-primary" data-next="memories">Next 🐾</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="memories" class="page" data-section="memories">
+      <div class="card cat-card">
+        <div class="cat-ears" aria-hidden="true">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+        </div>
+        <p class="eyebrow">Two of us</p>
+        <h2 class="script-title section-title">Our Memories</h2>
+        <p class="tap-hint">Swipe or tap to view</p>
+        <div class="slider-wrapper">
+          <div id="memories-track" class="slider-track"></div>
+        </div>
+        <div class="slider-controls">
+          <button type="button" id="slide-prev" class="icon-btn" aria-label="Previous memory">&#8592;</button>
+          <div id="slider-dots" class="slider-dots"></div>
+          <button type="button" id="slide-next" class="icon-btn" aria-label="Next memory">&#8594;</button>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" data-prev="solo">Prev</button>
+          <button type="button" class="btn btn-primary" data-next="wish">Next 🐾</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="wish" class="page" data-section="wish">
+      <div class="card cat-card wish-card">
+        <div class="cat-ears" aria-hidden="true">
+          <span class="ear ear-left"></span>
+          <span class="ear ear-right"></span>
+        </div>
+        <div class="wish-kitty" aria-hidden="true">🐱💖</div>
+        <p class="eyebrow">24 Dec 2026</p>
+        <h2 class="script-title section-title">Happy 20th, Hibah!</h2>
+        <div class="mini-collage">
+          <img src="duo/1.jpg" alt="Us 1" class="mini-pic mini-left zoomable" data-track-img="duo/1.jpg" />
+          <img src="duo/2.jpg" alt="Us 2" class="mini-pic mini-center zoomable" data-track-img="duo/2.jpg" />
+          <img src="duo/3.jpg" alt="Us 3" class="mini-pic mini-right zoomable" data-track-img="duo/3.jpg" />
+        </div>
+        <div class="note-box">
+          <p>
+            Wishing you cozy days, bright smiles, and endless happiness as you turn 20.
+            May every moment this year be as warm and lovely as you are.
+          </p>
+          <p class="note-sign">Always cheering for you 🐾✨</p>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-secondary" data-prev="memories">Prev</button>
+          <button type="button" class="btn btn-primary" data-next="welcome">Replay 🐾</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Expanded photo" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

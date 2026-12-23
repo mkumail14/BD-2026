@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Views · Hibah Zehra 20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Firebase Live Analytics</p>
+        <h1 class="script-title">Views Dashboard 🐾</h1>
+      </div>
+      <div class="header-actions">
+        <a href="../" class="btn btn-secondary">Site</a>
+        <button type="button" id="refresh-btn" class="btn btn-primary">Refresh</button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Visits</span>
+        <strong id="stat-visits" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Time</span>
+        <strong id="stat-time" class="stat-value">0s</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Top Section</span>
+        <strong id="stat-section" class="stat-value">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Top Photo</span>
+        <strong id="stat-photo" class="stat-value">-</strong>
+      </div>
+    </section>
+
+    <p id="status-msg" class="status-msg">Connecting to Firestore...</p>
+    <section id="visits-list" class="visits-list"></section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
