@@ -9,18 +9,18 @@ const firebaseConfig = {
 };
 
 const soloPhotos = [
-  { src: "Solo/1.jpg", caption: "Pure sunshine 🐾" },
-  { src: "Solo/2.jpg", caption: "Sweetest smile ✨" },
-  { src: "Solo/3.jpg", caption: "20 & glowing 🌸" },
-  { src: "Solo/4.jpg", caption: "Cutest vibe 💖" },
+  { src: "Solo/1.jpg", caption: "Main character energy 🐾" },
+  { src: "Solo/2.jpg", caption: "One of my favorites 🌙" },
+  { src: "Solo/3.jpg", caption: "Hottie 🔥" },
+  { src: "Solo/4.jpg", caption: "Cutie 💖" },
   { src: "Solo/5.jpg", caption: "Warmest heart 🐱" },
-  { src: "Solo/6.jpg", caption: "Always radiant ✨" }
+  { src: "Solo/6.jpg", caption: "Sweetest smile ✨" }
 ];
 
 const duoPhotos = [
-  { src: "duo/1.jpg", caption: "Favorite laughs together 🐾" },
+  { src: "duo/1.jpg", caption: "Still smile every time I see this 💖" },
   { src: "duo/2.jpg", caption: "Side by side always 💗" },
-  { src: "duo/3.jpg", caption: "To many more memories ✨" }
+  { src: "duo/3.jpg", caption: "Our Mastis together 🐾" }
 ];
 
 const allImages = [
@@ -61,6 +61,125 @@ let lastImageTick = Date.now();
 let currentSlide = 0;
 let focusedImage = null;
 let db = null;
+let audioCtx = null;
+let musicPlaying = false;
+let musicMuted = false;
+let musicTimer = null;
+
+const BIRTHDAY_MELODY = [
+  [392.0, 0.75],
+  [392.0, 0.25],
+  [440.0, 1.0],
+  [392.0, 1.0],
+  [523.25, 1.0],
+  [493.88, 2.0],
+  [392.0, 0.75],
+  [392.0, 0.25],
+  [440.0, 1.0],
+  [392.0, 1.0],
+  [587.33, 1.0],
+  [523.25, 2.0],
+  [392.0, 0.75],
+  [392.0, 0.25],
+  [783.99, 1.0],
+  [659.25, 1.0],
+  [523.25, 1.0],
+  [493.88, 1.0],
+  [440.0, 2.0],
+  [698.46, 0.75],
+  [698.46, 0.25],
+  [659.25, 1.0],
+  [523.25, 1.0],
+  [587.33, 1.0],
+  [523.25, 2.5]
+];
+
+function playNote(freq, startTime, duration) {
+  if (!audioCtx) {
+    return;
+  }
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, startTime);
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.11, startTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.92);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+}
+
+function scheduleMelodyLoop() {
+  if (!musicPlaying || musicMuted || !audioCtx) {
+    return;
+  }
+  const beatSec = 0.52;
+  let offset = audioCtx.currentTime + 0.05;
+
+  BIRTHDAY_MELODY.forEach(([freq, beats]) => {
+    const dur = beats * beatSec;
+    playNote(freq, offset, dur);
+    offset += dur;
+  });
+
+  const loopMs = (offset - audioCtx.currentTime + 1.1) * 1000;
+  musicTimer = setTimeout(scheduleMelodyLoop, loopMs);
+}
+
+function updateMusicButton() {
+  const btn = document.getElementById("music-toggle");
+  if (!btn) {
+    return;
+  }
+  const active = musicPlaying && !musicMuted;
+  btn.textContent = active ? "🎵" : "🔇";
+  btn.classList.toggle("playing", active);
+}
+
+function startMusic() {
+  if (musicMuted || musicPlaying) {
+    return;
+  }
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    return;
+  }
+  if (!audioCtx) {
+    audioCtx = new AudioContextClass();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+  musicPlaying = true;
+  updateMusicButton();
+  scheduleMelodyLoop();
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  if (musicTimer) {
+    clearTimeout(musicTimer);
+    musicTimer = null;
+  }
+  updateMusicButton();
+}
+
+function toggleMusic() {
+  if (!musicPlaying && !musicMuted) {
+    startMusic();
+    return;
+  }
+  musicMuted = !musicMuted;
+  if (musicMuted) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
 
 function initFirebase() {
   const hasConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
@@ -429,14 +548,33 @@ function bindEvents() {
     }
   }, { passive: true });
 
+  document.getElementById("music-toggle").addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleMusic();
+  });
+
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      if (!musicMuted && !musicPlaying) {
+        startMusic();
+      }
+    },
+    { once: true }
+  );
+
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       syncAnalytics();
       activeStartedAt = null;
       lastImageTick = null;
+      stopMusic();
     } else {
       activeStartedAt = Date.now();
       lastImageTick = Date.now();
+      if (!musicMuted) {
+        startMusic();
+      }
     }
   });
 

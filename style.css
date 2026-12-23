@@ -85,6 +85,35 @@ body {
   z-index: 10;
 }
 
+.music-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 16px rgba(212, 128, 150, 0.22);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-btn:active {
+  transform: scale(0.92);
+}
+
+.music-btn.playing {
+  background: #ffe3ec;
+  border-color: var(--pink-primary);
+  animation: gentleBob 2.4s ease-in-out infinite;
+}
+
 .particle {
   position: absolute;
   bottom: -24px;
